@@ -1,36 +1,348 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎨 Illust Growth Support
 
-## Getting Started
+## 概要
 
-First, run the development server:
+Illust Growth Support は、イラストの上達を目的とした練習支援Webアプリです。
+
+ユーザーの経験や苦手分野、今後描けるようになりたいものをアンケートによって分析し、一人ひとりに適した練習メニューを提案します。
+
+また、ToDo形式で練習を管理し、練習履歴や経験値を蓄積することで、自身の成長を可視化できます。
+
+本アプリは「認証・認可機能を備えたセキュアなWebアプリ」をテーマとして制作しました。
+
+---
+
+# 制作目的
+
+一般的なToDoアプリではなく、
+
+「何を練習すれば効率良く上達できるか」
+
+を提案できるイラスト上達支援アプリを目指しました。
+
+初心者から経験者まで、それぞれに適した練習内容を提示できることをコンセプトとしています。
+
+---
+
+# 使用技術
+
+## フロントエンド
+
+- Next.js(App Router)
+- TypeScript
+- React
+- Tailwind CSS
+
+## バックエンド
+
+- Prisma ORM
+- PostgreSQL(Neon)
+
+## 認証
+
+- Auth.js（Session認証）
+- bcrypt
+
+## バリデーション
+
+- Zod
+
+## AI
+
+- Gemini API
+
+## デプロイ
+
+- Vercel
+
+---
+
+# 主な機能
+
+## ユーザー認証
+
+- サインアップ
+- ログイン
+- ログアウト
+
+追加機能
+
+- パスワード表示・非表示切替
+- 確認用パスワード
+- パスワード強度表示
+
+---
+
+## 初回アンケート
+
+初回ログイン時にアンケートを実施します。
+
+### イラスト経験
+
+- 全く未経験
+- 少し経験がある
+- 結構経験がある
+
+経験値に応じて次ページの質問内容が変化します。
+
+### 未経験
+
+スキル診断は行わず、そのまま目標設定へ進みます。
+
+### 少し経験がある
+
+初心者でも答えやすい内容のみ質問します。
+
+例
+
+- 顔
+- 人体
+- 背景
+- 色塗り
+- 手
+- ポーズ
+
+### 結構経験がある
+
+より詳細な自己分析を行います。
+
+例
+
+- 線画
+- 明暗
+- 色彩
+- 配色
+- ライティング
+- パース
+- 構図
+- 背景
+- 質感
+- 人体
+- 骨格
+- 筋肉
+- キャラクターデザイン
+- 空気遠近法
+- 視線誘導
+- ストーリー性
+
+---
+
+## 描けるようになりたいもの
+
+以下のような目標を複数選択できます。
+
+- 女の子
+- 男性
+- 背景
+- メカ
+- 動物
+- 漫画
+- 一枚絵
+- SDキャラ
+- アニメ塗り
+- 厚塗り
+
+---
+
+## 練習メニュー
+
+デフォルトで多数の練習メニューを用意しています。
+
+例
+
+- 線練習
+- 円練習
+- 箱練習
+- パース
+- クロッキー
+- デッサン
+- 模写
+- ワンドロ
+- 背景練習
+- 色彩練習
+
+また、ユーザー自身が自由にオリジナル練習メニューを追加できます。
+
+---
+
+## ToDo機能
+
+練習メニューはToDo形式で管理します。
+
+チェックすると
+
+- 完了日時保存
+- 練習履歴保存
+- 経験値加算
+- おすすめメニュー更新
+
+を行います。
+
+---
+
+## 練習履歴
+
+練習ごとに
+
+- 累計実施回数
+- 最終実施日
+- 獲得経験値
+
+を保存します。
+
+---
+
+## レベル・経験値
+
+各練習には経験値が設定されています。
+
+経験値を獲得することでレベルアップします。
+
+また、各スキルごとに経験値を保持します。
+
+例
+
+- 線画 Lv5
+- 人体 Lv3
+- 背景 Lv2
+
+のように分野ごとの成長が確認できます。
+
+---
+
+## おすすめシステム
+
+おすすめ練習はAI任せではなく、ルールベースで判定します。
+
+判定材料
+
+- アンケート結果
+- 苦手分野
+- 練習履歴
+- 最近練習していない項目
+- 描けるようになりたいもの
+- スキルレベル
+
+これらを組み合わせておすすめ度を決定します。
+
+---
+
+## Gemini API
+
+Gemini APIは判定ではなく文章生成に利用しています。
+
+例
+
+「最近背景練習が不足しています。背景模写がおすすめです。」
+
+「人体スキルが向上しています。次はポーズ練習に挑戦してみましょう。」
+
+などのアドバイスを生成します。
+
+---
+
+# データベース設計
+
+主なテーブル
+
+- User
+- Survey
+- Skill
+- PracticeMenu
+- Todo
+- PracticeHistory
+- DailyTip
+
+---
+
+# セキュリティ対策
+
+本アプリでは認証・認可を重視して実装しています。
+
+## 認証
+
+- Auth.jsによるセッション認証
+
+## パスワード
+
+- bcryptによるハッシュ化
+
+## 入力値検証
+
+- Zod
+
+## SQLインジェクション対策
+
+- Prisma ORMを利用
+- Raw SQLは使用しない
+
+## 認可
+
+- ログインユーザーのみアクセス可能
+- 他人のデータ取得不可
+- APIでもユーザーIDを検証
+
+## Route Protection
+
+middlewareによって認証が必要なページを保護しています。
+
+## XSS対策
+
+Reactのエスケープ機能を利用し、危険なHTML挿入は行いません。
+
+## CSRF対策
+
+Auth.jsのセッション管理を利用しています。
+
+## 環境変数
+
+APIキーやDB接続情報は.envで管理し、GitHubへは公開しません。
+
+---
+
+# 工夫した点
+
+- イラスト経験に応じてアンケート内容が変化する
+- 初心者と経験者で質問内容を変更
+- 各分野ごとに独立したスキルレベルを管理
+- AIだけに依存せずルールベースでおすすめを決定
+- 練習履歴から成長を可視化
+- 自由にオリジナル練習メニューを追加可能
+- セキュリティを重視した認証・認可設計
+
+---
+
+# 今後追加したい機能
+
+- 学習グラフ
+- カレンダー
+- 連続練習日数
+- バッジシステム
+- AI添削
+- Pixiv連携
+- X連携
+- イラスト投稿管理
+- AIによる苦手分析
+- AIによる練習プラン自動生成
+
+---
+
+# 起動方法
+
+```bash
+npm install
+```
+
+```bash
+npx prisma migrate dev
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# ライセンス
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License
